@@ -95,7 +95,7 @@ struct SwiftUIHostAccessibilityTests {
         semantics: SemanticSnapshot(
           accessibilityNodes: [
             AccessibilityNode(
-              identity: root.child("new"),
+              identity: root.child(.init(rawValue: "new")),
               parentIdentity: root,
               rect: .init(origin: .zero, size: .init(width: 3, height: 1)),
               role: .status,
@@ -103,7 +103,7 @@ struct SwiftUIHostAccessibilityTests {
             )
           ]
         ),
-        focusedIdentity: root.child("new")
+        focusedIdentity: root.child(.init(rawValue: "new"))
       )
     )
     host.receiveFrameForTesting(
@@ -113,7 +113,7 @@ struct SwiftUIHostAccessibilityTests {
         semantics: SemanticSnapshot(
           accessibilityNodes: [
             AccessibilityNode(
-              identity: root.child("old"),
+              identity: root.child(.init(rawValue: "old")),
               parentIdentity: root,
               rect: .init(origin: .zero, size: .init(width: 3, height: 1)),
               role: .status,
@@ -121,13 +121,13 @@ struct SwiftUIHostAccessibilityTests {
             )
           ]
         ),
-        focusedIdentity: root.child("old")
+        focusedIdentity: root.child(.init(rawValue: "old"))
       )
     )
 
     #expect(host.latestSurface?.renderedText.contains("new") == true)
     #expect(host.latestSemanticSnapshot?.accessibilityNodes.first?.label == "new")
-    #expect(host.focusedAccessibilityIdentity == root.child("new"))
+    #expect(host.focusedAccessibilityIdentity == root.child(.init(rawValue: "new")))
   }
 
   // STUI-1211: runtime focus on a List row names the row's selection button
