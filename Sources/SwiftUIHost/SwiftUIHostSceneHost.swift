@@ -16,7 +16,7 @@ public final class SwiftUIHostSceneHost {
   public private(set) var latestSemanticSnapshot: SemanticSnapshot?
   public private(set) var focusedAccessibilityIdentity: Identity?
   public private(set) var style: SwiftUIHostTerminalStyle
-  private(set) var latestPresentationDamage: PresentationDamage?
+  private(set) var latestHostDamage: HostDamage?
 
   @ObservationIgnored
   private let bridge: NativeSceneBridge
@@ -28,7 +28,7 @@ public final class SwiftUIHostSceneHost {
   private var accessibilityAnnouncer = HostedAccessibilityAnnouncer()
 
   @ObservationIgnored
-  private var latestSemanticHostFrameSequence: UInt64?
+  private var latestSemanticFrameSequence: SemanticFrameSequence?
 
   /// A test-only hook that fires after each applied frame.
   /// A test can wait for this signal instead of polling with a timeout.
@@ -38,7 +38,9 @@ public final class SwiftUIHostSceneHost {
   /// The monotonic sequence number of the most recent committed frame.
   /// Offscreen capture tools use this number to detect a settled frame without polling.
   /// Capture a snapshot after the sequence stops. The value is `nil` before the first committed frame.
-  @_spi(Raster) public var latestFrameSequence: UInt64? { latestSemanticHostFrameSequence }
+  @_spi(Raster) public var latestFrameSequence: SemanticFrameSequence? {
+    latestSemanticFrameSequence
+  }
 
   public init<A: SwiftTUIRuntime.App>(
     app: A,
@@ -54,7 +56,7 @@ public final class SwiftUIHostSceneHost {
       style: style
     )
 
-    let surface = HostedRasterSurface(
+    let rasterHost = NativeRasterHost(
       surfaceSize: .init(width: 80, height: 24),
       appearance: initialRenderStyle.appearance,
       theme: initialRenderStyle.theme,
@@ -63,17 +65,17 @@ public final class SwiftUIHostSceneHost {
       },
       onClipboardWrite: clipboardWriter ?? NativeClipboard.write
     )
-    installNativeClipboardReader(on: surface)
+    installNativeClipboardReader(on: rasterHost)
     let session = try HostedSceneSession(
       for: app,
       sceneID: descriptor.id,
-      surface: surface,
+      host: rasterHost,
       runtimeIssueSink: SwiftUIRuntimeIssueLogger.sink,
       onFocusIndicatorChange: { [weak self] indicator in
         self?.updateFocusIndicator(indicator)
       }
     )
-    bridge.attach(session: session, surface: surface)
+    bridge.attach(session: session, rasterHost: rasterHost)
   }
 
   public func start() {
@@ -105,9 +107,9 @@ public final class SwiftUIHostSceneHost {
     bridge.stopSession()
     focusIndicator = .none
     focusedAccessibilityIdentity = nil
-    latestPresentationDamage = nil
+    latestHostDamage = nil
     latestPreferredLayoutSize = nil
-    latestSemanticHostFrameSequence = nil
+    latestSemanticFrameSequence = nil
     accessibilityAnnouncer.reset()
     manualKeyboardPresentationRequested = false
     bridge.updateKeyboardPresentation(
@@ -152,23 +154,23 @@ public final class SwiftUIHostSceneHost {
   }
 
   func receiveFrameForTesting(
-    _ frame: SemanticHostFrame
+    _ frame: SemanticFrame
   ) {
     receiveFrame(frame)
   }
 
   private func receiveFrame(
-    _ frame: SemanticHostFrame
+    _ frame: SemanticFrame
   ) {
-    if let latestSemanticHostFrameSequence, frame.sequence <= latestSemanticHostFrameSequence {
+    if let latestSemanticFrameSequence, frame.sequence <= latestSemanticFrameSequence {
       return
     }
-    latestSemanticHostFrameSequence = frame.sequence
+    latestSemanticFrameSequence = frame.sequence
     latestSurface = frame.raster
     latestPreferredLayoutSize = frame.preferredLayoutSize
     latestSemanticSnapshot = frame.semantics
     focusedAccessibilityIdentity = frame.focusedIdentity
-    latestPresentationDamage = frame.rasterDamage
+    latestHostDamage = frame.rasterDamage
     NativeAccessibilityAnnouncementPoster.post(
       accessibilityAnnouncer.announcements(for: frame.semantics)
     )

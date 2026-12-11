@@ -23,7 +23,7 @@ import Testing
         let bridge = s1Bridge()
         let session = S1Session()
         let surface = s1Surface()
-        bridge.attach(session: session, surface: surface)
+        bridge.attach(session: session, rasterHost: surface)
         #expect(try await bridge.startSession() == .inputEnded)
         bridge.stopSession()
         #expect(session.starts == 1 && session.stops == 1)

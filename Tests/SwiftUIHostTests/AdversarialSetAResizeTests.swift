@@ -18,14 +18,14 @@ import Testing
       let grid = CellSize(width: 12, height: 3)
       let pixels = PixelSize(width: 8, height: 16)
       if id == 43 { bridge.resize(to: grid, cellPixelSize: pixels) }
-      bridge.attach(session: session, surface: surface)
+      bridge.attach(session: session, rasterHost: surface)
       if id == 36 {
         #expect(session.refreshes == 1)
         #expect(!surface.pointerInputCapabilities.supportsScrollPanning)
         return
       }
       if id == 43 {
-        #expect(surface.graphicsCapabilities.cellPixelSize == pixels)
+        #expect(surface.cellPixelSize == pixels)
         #expect(bridge.lastViewportSize == grid)
         return
       }
@@ -54,14 +54,14 @@ import Testing
       #expect(surface.surfaceSize == grid)
       #expect(session.refreshes == 2)
       switch id {
-      case 37: #expect(surface.graphicsCapabilities.cellPixelSize == pixels)
+      case 37: #expect(surface.cellPixelSize == pixels)
       case 38:
         bridge.resize(to: grid, cellPixelSize: pixels)
         #expect(session.refreshes == 2)
       case 39:
         bridge.resize(to: grid, cellPixelSize: .init(width: 16, height: 32))
         #expect(session.refreshes == 3)
-        #expect(surface.graphicsCapabilities.cellPixelSize == .init(width: 16, height: 32))
+        #expect(surface.cellPixelSize == .init(width: 16, height: 32))
       case 40, 41:
         bridge.resize(
           to: .init(width: id == 40 ? 0 : 12, height: id == 41 ? 0 : 3), cellPixelSize: nil)
@@ -70,7 +70,7 @@ import Testing
       case 42:
         bridge.resize(to: grid, cellPixelSize: nil)
         #expect(session.refreshes == 3)
-        #expect(surface.graphicsCapabilities.cellPixelSize == nil)
+        #expect(surface.cellPixelSize == nil)
         #expect(
           surface.pointerInputCapabilities == PointerInputCapabilities(supportsScrollPanning: false)
         )

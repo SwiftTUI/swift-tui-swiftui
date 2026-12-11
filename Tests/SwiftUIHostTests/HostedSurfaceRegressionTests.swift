@@ -13,7 +13,7 @@ struct HostedSurfaceRegressionTests {
     let session = try HostedSceneSession(
       for: PressedButtonApp(),
       sceneID: "main",
-      surface: surface
+      host: surface
     )
 
     let runTask = Task { try await session.start() }
@@ -46,7 +46,7 @@ struct HostedSurfaceRegressionTests {
     let session = try HostedSceneSession(
       for: ScrollSurfaceApp(),
       sceneID: "main",
-      surface: surface
+      host: surface
     )
 
     let runTask = Task { try await session.start() }
@@ -80,7 +80,7 @@ struct HostedSurfaceRegressionTests {
     let session = try HostedSceneSession(
       for: AnimationSurfaceApp(),
       sceneID: "main",
-      surface: surface
+      host: surface
     )
 
     let runTask = Task { try await session.start() }
@@ -95,7 +95,7 @@ struct HostedSurfaceRegressionTests {
     session.send(.mouse(.init(kind: .down(.primary), location: .init(x: 1, y: 0))))
     session.send(.mouse(.init(kind: .up(.primary), location: .init(x: 1, y: 0))))
 
-    let frames: [SemanticHostFrame] = await surface.contractWaitForFrames { frames in
+    let frames: [SemanticFrame] = await surface.contractWaitForFrames { frames in
       let markerColumns = Set(frames.compactMap(\.raster.markerColumn))
       return markerColumns.count >= 3 && Set([0, 8]).isSubset(of: markerColumns)
     }
@@ -110,13 +110,13 @@ struct HostedSurfaceRegressionTests {
   }
 
   @MainActor
-  @Test("hosted raster surface retains semantic frame damage")
-  func hostedRasterSurfaceRetainsSemanticFrameDamage() async throws {
+  @Test("native raster host retains semantic frame damage")
+  func nativeRasterHostRetainsSemanticFrameDamage() async throws {
     let surface = hostedSurface()
-    let damage = PresentationDamage(textRows: [.init(row: 0, columnRanges: [1..<2])])
+    let damage = HostDamage(textRows: [.init(row: 0, columnRanges: [1..<2])])
 
     try surface.contractPresent(
-      SemanticHostFrame(
+      SemanticFrame(
         sequence: 2,
         raster: RasterSurface(size: .init(width: 3, height: 1), lines: ["ABC"]),
         semantics: .init(),
@@ -124,7 +124,7 @@ struct HostedSurfaceRegressionTests {
       )
     )
     try surface.contractPresent(
-      SemanticHostFrame(
+      SemanticFrame(
         sequence: 3,
         raster: RasterSurface(size: .init(width: 3, height: 1), lines: ["AXC"]),
         semantics: .init(),
@@ -138,9 +138,9 @@ struct HostedSurfaceRegressionTests {
   }
 
   @MainActor
-  @Test("semantic host frame reports measured window content size")
-  func semanticHostFrameReportsMeasuredWindowContentSize() async throws {
-    let surface = HostedRasterSurface(
+  @Test("semantic frame reports measured window content size")
+  func semanticFrameReportsMeasuredWindowContentSize() async throws {
+    let surface = NativeRasterHost(
       surfaceSize: .init(width: 40, height: 10),
       appearance: .fallback,
       onFrame: { _ in }
@@ -148,7 +148,7 @@ struct HostedSurfaceRegressionTests {
     let session = try HostedSceneSession(
       for: NaturalSizeSurfaceApp(),
       sceneID: "main",
-      surface: surface
+      host: surface
     )
 
     let runTask = Task { try await session.start() }
@@ -174,7 +174,7 @@ struct HostedSurfaceRegressionTests {
     let session = try HostedSceneSession(
       for: FractionalDragSurfaceApp(),
       sceneID: "main",
-      surface: surface
+      host: surface
     )
 
     let runTask = Task { try await session.start() }
@@ -223,8 +223,8 @@ struct HostedSurfaceRegressionTests {
 }
 
 @MainActor
-private func hostedSurface() -> HostedRasterSurface {
-  HostedRasterSurface(
+private func hostedSurface() -> NativeRasterHost {
+  NativeRasterHost(
     surfaceSize: .init(width: 32, height: 8),
     appearance: .fallback,
     onFrame: { _ in }

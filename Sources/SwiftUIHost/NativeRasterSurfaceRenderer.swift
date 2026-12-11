@@ -14,7 +14,7 @@ import SwiftTUIRuntime
 // it fills the background, draws each cell (procedural box-drawing glyphs via
 // `BoxDrawingRenderer`, otherwise font text), applies underline/strikethrough
 // decorations, and composites image attachments. `dirtyRects` translates a
-// `PresentationDamage` into the `CGRect`s that need repainting.
+// `HostDamage` into the `CGRect`s that need repainting.
 //
 // Split out of `NativeTerminalSurfaceView.swift`. The enum is widened from
 // `private` to file-internal so the platform view classes can drive it; its
@@ -124,7 +124,7 @@ enum NativeRasterSurfaceRenderer {
   }
 
   static func dirtyRects(
-    for damage: PresentationDamage,
+    for damage: HostDamage,
     surface: RasterSurface,
     metrics: NativeTerminalMetrics,
     bounds: CGRect

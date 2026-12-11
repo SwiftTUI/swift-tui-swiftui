@@ -38,14 +38,14 @@ func bridge_forwards_resize_and_style_updates() async throws {
     style: style
   )
   let session = FakeSceneSession()
-  let surface = HostedRasterSurface(
+  let surface = NativeRasterHost(
     surfaceSize: .init(width: 80, height: 24),
     appearance: style.renderStyle.appearance,
     theme: style.renderStyle.theme,
     onFrame: { _ in }
   )
 
-  bridge.attach(session: session, surface: surface)
+  bridge.attach(session: session, rasterHost: surface)
 
   // The pointer paradigm is published at attach, before any layout: the
   // surface is built `.cellOnly`, so a touch platform must not spend its
@@ -64,7 +64,7 @@ func bridge_forwards_resize_and_style_updates() async throws {
     cellPixelSize: .init(width: 8, height: 16)
   )
   #expect(surface.surfaceSize == .init(width: 120, height: 40))
-  #expect(surface.graphicsCapabilities.cellPixelSize == .init(width: 8, height: 16))
+  #expect(surface.cellPixelSize == .init(width: 8, height: 16))
   #expect(
     surface.pointerInputCapabilities
       == PointerInputCapabilities(
@@ -133,14 +133,14 @@ func bridge_forwards_pointer_events_in_order() {
     style: .default
   )
   let session = FakeSceneSession()
-  let surface = HostedRasterSurface(
+  let surface = NativeRasterHost(
     surfaceSize: .init(width: 80, height: 24),
     appearance: .fallback,
     onFrame: { _ in }
   )
   let location = Point(x: 4, y: 2)
 
-  bridge.attach(session: session, surface: surface)
+  bridge.attach(session: session, rasterHost: surface)
   bridge.send(.mouse(.init(kind: .down(.primary), location: location)))
   bridge.send(.mouse(.init(kind: .dragged(.primary), location: .init(x: 5, y: 2))))
   bridge.send(.mouse(.init(kind: .up(.primary), location: .init(x: 5, y: 2))))

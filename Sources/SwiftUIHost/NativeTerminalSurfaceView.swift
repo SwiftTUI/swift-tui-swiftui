@@ -94,7 +94,7 @@ import SwiftTUIRuntime
 
     func present(
       surface: RasterSurface?,
-      damage: PresentationDamage?
+      damage: HostDamage?
     ) {
       apply(presenter.present(surface: surface, damage: damage, bounds: bounds))
     }
@@ -346,7 +346,7 @@ import SwiftTUIRuntime
 
     func present(
       surface: RasterSurface?,
-      damage: PresentationDamage?
+      damage: HostDamage?
     ) {
       apply(presenter.present(surface: surface, damage: damage, bounds: bounds))
     }

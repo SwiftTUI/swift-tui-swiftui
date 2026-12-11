@@ -127,7 +127,7 @@ public final class SwiftUIHostAppState<A: SwiftTUIRuntime.App> {
 @_spi(Raster) extension SwiftUIHostAppState {
   /// The monotonic sequence value for the most recent committed frame of the selected scene.
   /// This value supports settling without polling. It is `nil` before the first frame.
-  public var selectedSceneFrameSequence: UInt64? {
+  public var selectedSceneFrameSequence: SemanticFrameSequence? {
     currentSceneHost?.latestFrameSequence
   }
 
