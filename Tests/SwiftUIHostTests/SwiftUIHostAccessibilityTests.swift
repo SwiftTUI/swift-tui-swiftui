@@ -423,7 +423,7 @@ private final class RuntimeFocusHarness {
   /// Sends one key and resumes on the first committed frame whose state
   /// differs from the state before the key, as `changed(before, now)` decides.
   func sendKey(
-    _ key: KeyEvent,
+    _ key: Key,
     changed: @escaping @MainActor (State, State) -> Bool
   ) async {
     let before = state
