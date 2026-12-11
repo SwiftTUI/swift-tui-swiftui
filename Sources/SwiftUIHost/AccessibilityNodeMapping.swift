@@ -110,7 +110,7 @@ enum AccessibilityNodeMapper {
     _ mapped: [(node: AccessibilityNode, mapping: AccessibilityNodeMapping)]
   ) -> [AccessibilityNodeMapping] {
     let named = mapped.map { node, mapping in
-      mapping.withID(node.hostPresentationIdentity.path)
+      mapping.withID(node.hostAccessibilityElementIdentity.path)
     }
     let names = Set(named.map(\.id))
     guard names.count < named.count else {

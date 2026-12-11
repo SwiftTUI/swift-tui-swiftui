@@ -8,14 +8,14 @@ func installNativeClipboardReader(on surface: HostedRasterSurface) {
 extension AccessibilityNode {
   var hostFocusIdentity: Identity { runtimeFocusIdentity }
 
-  var hostPresentationIdentity: Identity {
-    presentationIdentity
+  var hostAccessibilityElementIdentity: Identity {
+    hostElementIdentity
   }
 }
 
 enum FrameworkHostContract {
   static func hasOccurrence(_ identity: Identity) -> Bool {
-    identity.hasPresentationOccurrence
+    identity.hasEntityOccurrence
   }
 }
 

@@ -11,7 +11,7 @@ final class NativeSceneBridge {
   private var style: SwiftUIHostTerminalStyle
   private var session: (any HostedSceneSessionHandling)?
   private var surface: HostedRasterSurface?
-  private var focusPresentation: FocusPresentation = .none
+  private var focusIndicator: FocusIndicator = .none
   private var manualKeyboardPresentationRequested = false
   private(set) var lastViewportSize: CellSize?
   private(set) var lastCellPixelSize: PixelSize?
@@ -94,10 +94,10 @@ final class NativeSceneBridge {
   }
 
   func updateKeyboardPresentation(
-    focusPresentation: FocusPresentation,
+    focusIndicator: FocusIndicator,
     manualKeyboardPresentationRequested: Bool
   ) {
-    self.focusPresentation = focusPresentation
+    self.focusIndicator = focusIndicator
     self.manualKeyboardPresentationRequested = manualKeyboardPresentationRequested
   }
 
@@ -147,11 +147,11 @@ final class NativeSceneBridge {
   }
 
   private var allowsExpandedKeyboardPresentation: Bool {
-    focusPresentation.prefersTextInput || manualKeyboardPresentationRequested
+    focusIndicator.prefersTextInput || manualKeyboardPresentationRequested
   }
 
-  var focusPresentationForTesting: FocusPresentation {
-    focusPresentation
+  var focusIndicatorForTesting: FocusIndicator {
+    focusIndicator
   }
 
   var allowsExpandedKeyboardPresentationForTesting: Bool {

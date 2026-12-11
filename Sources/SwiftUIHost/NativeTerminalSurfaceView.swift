@@ -32,7 +32,7 @@ import SwiftTUIRuntime
       }
     }
 
-    private(set) var focusPresentation: FocusPresentation = .none
+    private(set) var focusIndicator: FocusIndicator = .none
     private(set) var allowsTextInput = false
     var preferredGridSize: CellSize? {
       get { presenter.preferredGridSize }
@@ -100,10 +100,10 @@ import SwiftTUIRuntime
     }
 
     func applyFocusPolicy(
-      _ focusPresentation: FocusPresentation,
+      _ focusIndicator: FocusIndicator,
       allowsTextInput: Bool
     ) {
-      self.focusPresentation = focusPresentation
+      self.focusIndicator = focusIndicator
       self.allowsTextInput = allowsTextInput
       syncFirstResponder()
     }
@@ -200,7 +200,7 @@ import SwiftTUIRuntime
       }
       if allowsTextInput {
         window.makeFirstResponder(self)
-      } else if window.firstResponder === self, !focusPresentation.prefersTextInput {
+      } else if window.firstResponder === self, !focusIndicator.prefersTextInput {
         window.makeFirstResponder(nil)
       }
     }
@@ -268,7 +268,7 @@ import SwiftTUIRuntime
       }
     }
 
-    private(set) var focusPresentation: FocusPresentation = .none
+    private(set) var focusIndicator: FocusIndicator = .none
     private(set) var allowsTextInput = false
     private var shouldAcquireFirstResponderAfterPrimaryPointer = false
 
@@ -352,10 +352,10 @@ import SwiftTUIRuntime
     }
 
     func applyFocusPolicy(
-      _ focusPresentation: FocusPresentation,
+      _ focusIndicator: FocusIndicator,
       allowsTextInput: Bool
     ) {
-      self.focusPresentation = focusPresentation
+      self.focusIndicator = focusIndicator
       self.allowsTextInput = allowsTextInput
       syncFirstResponder()
     }
@@ -514,7 +514,7 @@ import SwiftTUIRuntime
 
       if allowsTextInput {
         becomeFirstResponder()
-      } else if isFirstResponder, !focusPresentation.prefersTextInput {
+      } else if isFirstResponder, !focusIndicator.prefersTextInput {
         resignFirstResponder()
       }
     }
