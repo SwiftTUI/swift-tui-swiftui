@@ -92,8 +92,8 @@ private struct TerminalSurfaceHost: SwiftUI.View {
       )
       view.style = host.style
       view.applyFocusPolicy(
-        host.focusPresentation,
-        allowsTextInput: host.focusPresentation.prefersTextInput
+        host.focusIndicator,
+        allowsTextInput: host.focusIndicator.prefersTextInput
           || host.manualKeyboardPresentationRequested
       )
       view.onResize = { [weak host] size, cellPixelSize in
@@ -140,8 +140,8 @@ private struct TerminalSurfaceHost: SwiftUI.View {
       )
       view.style = host.style
       view.applyFocusPolicy(
-        host.focusPresentation,
-        allowsTextInput: host.focusPresentation.prefersTextInput
+        host.focusIndicator,
+        allowsTextInput: host.focusIndicator.prefersTextInput
           || host.manualKeyboardPresentationRequested
       )
       view.onResize = { [weak host] size, cellPixelSize in
@@ -213,7 +213,7 @@ private struct SceneTerminalSurface: SwiftUI.View {
           #if canImport(UIKit) && !targetEnvironment(macCatalyst)
             .overlay(alignment: .topTrailing) {
               if configuration.showsKeyboardToggleButton
-                && host.focusPresentation.prefersTextInput == false
+                && host.focusIndicator.prefersTextInput == false
               {
                 KeyboardToggleButton(
                   isPresented: host.manualKeyboardPresentationRequested,

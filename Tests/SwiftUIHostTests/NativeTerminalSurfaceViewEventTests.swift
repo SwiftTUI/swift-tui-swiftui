@@ -90,7 +90,7 @@ import Testing
     let surface = NativeTerminalSurfaceView(frame: contentView.bounds)
     let chrome = FirstResponderProbeView(frame: NSRect(x: 0, y: 0, width: 20, height: 20))
     surface.applyFocusPolicy(
-      FocusPresentation(focusedIdentity: nil, semantics: .edit),
+      FocusIndicator(focusedIdentity: nil, semantics: .edit),
       allowsTextInput: true
     )
     contentView.addSubview(surface)
@@ -111,7 +111,7 @@ import Testing
     // editing focus after a resize. That update must restore keyboard input to
     // the terminal surface even though the value itself did not change.
     surface.applyFocusPolicy(
-      FocusPresentation(focusedIdentity: nil, semantics: .edit),
+      FocusIndicator(focusedIdentity: nil, semantics: .edit),
       allowsTextInput: true
     )
 
@@ -121,12 +121,12 @@ import Testing
   @MainActor
   @Test(
     arguments: [
-      FocusPresentation(focusedIdentity: nil, semantics: .activate),
-      FocusPresentation.none,
+      FocusIndicator(focusedIdentity: nil, semantics: .activate),
+      FocusIndicator.none,
     ]
   )
   func native_surface_view_does_not_steal_chrome_focus_when_text_input_deactivates(
-    nextFocus: FocusPresentation
+    nextFocus: FocusIndicator
   ) {
     let window = NSWindow(
       contentRect: NSRect(x: 0, y: 0, width: 320, height: 240),
@@ -142,7 +142,7 @@ import Testing
     window.contentView = contentView
 
     surface.applyFocusPolicy(
-      FocusPresentation(focusedIdentity: nil, semantics: .edit),
+      FocusIndicator(focusedIdentity: nil, semantics: .edit),
       allowsTextInput: true
     )
     #expect(window.firstResponder === surface)
@@ -752,12 +752,12 @@ import Testing
   @MainActor
   @Test(
     arguments: [
-      FocusPresentation(focusedIdentity: nil, semantics: .activate),
-      FocusPresentation.none,
+      FocusIndicator(focusedIdentity: nil, semantics: .activate),
+      FocusIndicator.none,
     ]
   )
   func native_surface_view_does_not_steal_chrome_focus_when_text_input_deactivates(
-    nextFocus: FocusPresentation
+    nextFocus: FocusIndicator
   ) {
     let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 320, height: 480))
     let rootViewController = UIViewController()
@@ -770,7 +770,7 @@ import Testing
     defer { window.isHidden = true }
 
     surface.applyFocusPolicy(
-      FocusPresentation(focusedIdentity: nil, semantics: .edit),
+      FocusIndicator(focusedIdentity: nil, semantics: .edit),
       allowsTextInput: true
     )
     #expect(surface.isFirstResponder)
@@ -797,7 +797,7 @@ import Testing
     defer { window.isHidden = true }
 
     surface.applyFocusPolicy(
-      FocusPresentation(focusedIdentity: nil, semantics: .activate),
+      FocusIndicator(focusedIdentity: nil, semantics: .activate),
       allowsTextInput: false
     )
     #expect(chrome.becomeFirstResponder())
@@ -835,7 +835,7 @@ import Testing
     defer { window.isHidden = true }
 
     surface.applyFocusPolicy(
-      FocusPresentation(focusedIdentity: nil, semantics: .activate),
+      FocusIndicator(focusedIdentity: nil, semantics: .activate),
       allowsTextInput: false
     )
     #expect(chrome.becomeFirstResponder())

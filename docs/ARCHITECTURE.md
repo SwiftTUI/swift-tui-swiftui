@@ -55,7 +55,7 @@ The damage clip prevents translucent replay from changing untouched pixels.
 ## Native Swift source contract
 
 Production rendering and accessibility use the supported Host SPI in
-`swifttui.swift-host/1`: typed occurrence/presentation identity and owned image
+`swifttui.swift-host/1`: typed occurrence and element identity, and owned image
 payloads. The raster surface reads the current native clipboard on demand for
 focused paste commands. The host does not parse identity display strings. Hosted-frame waiters
 are isolated in the test adapter and use the supported Testing SPI.

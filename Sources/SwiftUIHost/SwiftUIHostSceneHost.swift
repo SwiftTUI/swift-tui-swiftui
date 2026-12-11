@@ -9,7 +9,7 @@ public final class SwiftUIHostSceneHost {
 
   public private(set) var isRunning = false
   public private(set) var lastError: String?
-  public private(set) var focusPresentation: FocusPresentation = .none
+  public private(set) var focusIndicator: FocusIndicator = .none
   public private(set) var manualKeyboardPresentationRequested = false
   public private(set) var latestSurface: RasterSurface?
   public private(set) var latestPreferredLayoutSize: CellSize?
@@ -69,8 +69,8 @@ public final class SwiftUIHostSceneHost {
       sceneID: descriptor.id,
       surface: surface,
       runtimeIssueSink: SwiftUIRuntimeIssueLogger.sink,
-      onFocusPresentationChange: { [weak self] presentation in
-        self?.updateFocusPresentation(presentation)
+      onFocusIndicatorChange: { [weak self] indicator in
+        self?.updateFocusIndicator(indicator)
       }
     )
     bridge.attach(session: session, surface: surface)
@@ -103,7 +103,7 @@ public final class SwiftUIHostSceneHost {
     startTask?.cancel()
     startTask = nil
     bridge.stopSession()
-    focusPresentation = .none
+    focusIndicator = .none
     focusedAccessibilityIdentity = nil
     latestPresentationDamage = nil
     latestPreferredLayoutSize = nil
@@ -111,7 +111,7 @@ public final class SwiftUIHostSceneHost {
     accessibilityAnnouncer.reset()
     manualKeyboardPresentationRequested = false
     bridge.updateKeyboardPresentation(
-      focusPresentation: focusPresentation,
+      focusIndicator: focusIndicator,
       manualKeyboardPresentationRequested: manualKeyboardPresentationRequested
     )
     isRunning = false
@@ -136,13 +136,13 @@ public final class SwiftUIHostSceneHost {
   }
 
   public func toggleManualKeyboardPresentation() {
-    guard focusPresentation.prefersTextInput == false else {
+    guard focusIndicator.prefersTextInput == false else {
       return
     }
 
     manualKeyboardPresentationRequested.toggle()
     bridge.updateKeyboardPresentation(
-      focusPresentation: focusPresentation,
+      focusIndicator: focusIndicator,
       manualKeyboardPresentationRequested: manualKeyboardPresentationRequested
     )
   }
@@ -175,15 +175,15 @@ public final class SwiftUIHostSceneHost {
     onFrameForTesting?()
   }
 
-  private func updateFocusPresentation(
-    _ presentation: FocusPresentation
+  private func updateFocusIndicator(
+    _ indicator: FocusIndicator
   ) {
-    focusPresentation = presentation
-    if presentation.prefersTextInput || presentation.semantics == .none {
+    focusIndicator = indicator
+    if indicator.prefersTextInput || indicator.semantics == .none {
       manualKeyboardPresentationRequested = false
     }
     bridge.updateKeyboardPresentation(
-      focusPresentation: presentation,
+      focusIndicator: indicator,
       manualKeyboardPresentationRequested: manualKeyboardPresentationRequested
     )
   }
