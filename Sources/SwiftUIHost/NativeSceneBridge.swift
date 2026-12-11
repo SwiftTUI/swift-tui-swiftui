@@ -10,7 +10,7 @@ final class NativeSceneBridge {
 
   private var style: SwiftUIHostTerminalStyle
   private var session: (any HostedSceneSessionHandling)?
-  private var surface: HostedRasterSurface?
+  private var rasterHost: NativeRasterHost?
   private var focusPresentation: FocusPresentation = .none
   private var manualKeyboardPresentationRequested = false
   private(set) var lastViewportSize: CellSize?
@@ -27,15 +27,15 @@ final class NativeSceneBridge {
 
   func attach(
     session: any HostedSceneSessionHandling,
-    surface: HostedRasterSurface
+    rasterHost: NativeRasterHost
   ) {
     self.session = session
-    self.surface = surface
-    // Publish the pointer paradigm before the first layout: the surface is
+    self.rasterHost = rasterHost
+    // Publish the pointer paradigm before the first layout: the host is
     // constructed as `.cellOnly` (the desktop default), so without this a
     // touch platform would render its first frame unable to pan.
     lastPointerInputCapabilities = Self.pointerInputCapabilities(for: lastCellPixelSize)
-    surface.updateSurfaceCapabilities(
+    rasterHost.updateSurfaceCapabilities(
       cellPixelSize: lastCellPixelSize,
       pointerInputCapabilities: lastPointerInputCapabilities
     )
@@ -79,8 +79,8 @@ final class NativeSceneBridge {
     lastViewportSize = size
     lastCellPixelSize = cellPixelSize
     lastPointerInputCapabilities = pointerInputCapabilities
-    surface?.updateSurfaceSize(size)
-    surface?.updateSurfaceCapabilities(
+    rasterHost?.updateSurfaceSize(size)
+    rasterHost?.updateSurfaceCapabilities(
       cellPixelSize: cellPixelSize,
       pointerInputCapabilities: pointerInputCapabilities
     )
@@ -102,7 +102,7 @@ final class NativeSceneBridge {
   }
 
   private func syncSessionStyle() {
-    surface?.updateStyle(style.renderStyle)
+    rasterHost?.updateStyle(style.renderStyle)
     session?.requestSurfaceRefresh()
   }
 

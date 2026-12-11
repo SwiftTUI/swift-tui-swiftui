@@ -1,6 +1,6 @@
 @_spi(Host) @_spi(Testing) import SwiftTUIRuntime
 
-extension HostedRasterSurface {
+extension NativeRasterHost {
   func contractWaitForSurface(
     matching predicate: @escaping @Sendable (RasterSurface) -> Bool
   ) async -> RasterSurface {
@@ -8,19 +8,19 @@ extension HostedRasterSurface {
   }
 
   func contractWaitForFrame(
-    matching predicate: @escaping @Sendable (SemanticHostFrame) -> Bool
-  ) async -> SemanticHostFrame {
+    matching predicate: @escaping @Sendable (SemanticFrame) -> Bool
+  ) async -> SemanticFrame {
     await waitForFrame(matching: predicate)
   }
 
   func contractWaitForFrames(
-    matching predicate: @escaping @Sendable ([SemanticHostFrame]) -> Bool
-  ) async -> [SemanticHostFrame] {
+    matching predicate: @escaping @Sendable ([SemanticFrame]) -> Bool
+  ) async -> [SemanticFrame] {
     await waitForFrames(matching: predicate)
   }
 
   @discardableResult
-  func contractPresent(_ frame: SemanticHostFrame) throws -> TerminalPresentationMetrics {
+  func contractPresent(_ frame: SemanticFrame) throws -> HostOutputMetrics {
     try present(frame)
   }
 }

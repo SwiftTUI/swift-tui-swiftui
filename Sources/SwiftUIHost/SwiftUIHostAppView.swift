@@ -88,7 +88,7 @@ private struct TerminalSurfaceHost: SwiftUI.View {
       view.preferredGridSize = preferredLayoutSize
       view.present(
         surface: host.latestSurface,
-        damage: host.latestPresentationDamage
+        damage: host.latestHostDamage
       )
       view.style = host.style
       view.applyFocusPolicy(
@@ -136,7 +136,7 @@ private struct TerminalSurfaceHost: SwiftUI.View {
       view.preferredGridSize = preferredLayoutSize
       view.present(
         surface: host.latestSurface,
-        damage: host.latestPresentationDamage
+        damage: host.latestHostDamage
       )
       view.style = host.style
       view.applyFocusPolicy(

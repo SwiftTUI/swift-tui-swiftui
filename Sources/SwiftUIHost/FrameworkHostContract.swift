@@ -1,8 +1,8 @@
 @_spi(Host) import SwiftTUIRuntime
 
 @MainActor
-func installNativeClipboardReader(on surface: HostedRasterSurface) {
-  surface.setClipboardReader(NativeClipboard.read)
+func installNativeClipboardReader(on rasterHost: NativeRasterHost) {
+  rasterHost.setClipboardReader(NativeClipboard.read)
 }
 
 extension AccessibilityNode {

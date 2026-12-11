@@ -89,7 +89,7 @@ struct SwiftUIHostAccessibilityTests {
     let root = Identity(components: ["root"])
 
     host.receiveFrameForTesting(
-      SemanticHostFrame(
+      SemanticFrame(
         sequence: 2,
         raster: RasterSurface(size: .init(width: 3, height: 1), lines: ["new"]),
         semantics: SemanticSnapshot(
@@ -107,7 +107,7 @@ struct SwiftUIHostAccessibilityTests {
       )
     )
     host.receiveFrameForTesting(
-      SemanticHostFrame(
+      SemanticFrame(
         sequence: 1,
         raster: RasterSurface(size: .init(width: 3, height: 1), lines: ["old"]),
         semantics: SemanticSnapshot(

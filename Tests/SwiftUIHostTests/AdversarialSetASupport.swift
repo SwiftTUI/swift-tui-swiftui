@@ -48,8 +48,8 @@ import Testing
   }
 
   @MainActor
-  func s1Surface() -> HostedRasterSurface {
-    HostedRasterSurface(
+  func s1Surface() -> NativeRasterHost {
+    NativeRasterHost(
       surfaceSize: .init(width: 8, height: 2), appearance: .fallback, onFrame: { _ in })
   }
 

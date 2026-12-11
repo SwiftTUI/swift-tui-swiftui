@@ -129,7 +129,7 @@ final class HostedSurfacePresenter {
 
   func present(
     surface: RasterSurface?,
-    damage: PresentationDamage?,
+    damage: HostDamage?,
     bounds: CGRect
   ) -> Invalidation {
     let previousSize = self.surface?.size
@@ -260,7 +260,7 @@ final class HostedSurfacePresenter {
   private func invalidateSurface(
     previousSize: CellSize?,
     surface: RasterSurface?,
-    damage: PresentationDamage?,
+    damage: HostDamage?,
     bounds: CGRect
   ) -> DisplayInvalidation {
     guard let surface,

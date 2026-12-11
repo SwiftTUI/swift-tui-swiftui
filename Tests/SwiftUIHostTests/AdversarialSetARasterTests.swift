@@ -18,7 +18,7 @@ import Testing
       let h = metrics.cellSize.height
       let bounds = CGRect(x: 0, y: 0, width: 4 * w, height: 2 * h)
       if id <= 10 {
-        var damage = PresentationDamage(textRows: [])
+        var damage = HostDamage(textRows: [])
         var viewport = bounds
         var expected: [CGRect] = []
         switch id {
