@@ -70,7 +70,7 @@ public final class SwiftUIHostSceneHost {
       for: app,
       sceneID: descriptor.id,
       host: rasterHost,
-      runtimeIssueSink: SwiftUIRuntimeIssueLogger.sink,
+      runtimeIssueSink: .unifiedLog,
       onFocusIndicatorChange: { [weak self] indicator in
         self?.updateFocusIndicator(indicator)
       }

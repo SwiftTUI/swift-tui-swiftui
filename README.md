@@ -114,6 +114,13 @@ Import `SwiftUIHost`. The main integration types are:
   declares no scenes.
 - `SwiftUIHostTerminalStyle` controls the terminal style.
 
+## When something looks wrong
+
+The host writes the framework's reports to the unified log, under the subsystem
+`sh.swifttui`. `RuntimeIssueSink.unifiedLog` is that destination.
+[Where reports go](https://github.com/SwiftTUI/swift-tui/blob/main/docs/DIAGNOSTICS.md)
+says what a report holds and lists the destinations of the other hosts.
+
 ## Run the demo
 
 ```bash
