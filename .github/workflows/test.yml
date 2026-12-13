@@ -3,10 +3,10 @@ name: Test
 # Remote verification of this repo's public contract: SwiftUIHost builds from
 # a fresh clone with native tools only, resolving swift-tui through its public
 # tagged HTTPS dependency, and its test suite passes. This runs the same
-# command as the org root's //:swift_tui_swiftui_native_gate (swiftly-managed
+# command as the coordination repo's //:swift_tui_swiftui_native_gate (swiftly-managed
 # `swift test`), so a red here means the org gate would be red too.
 #
-# Lane shape (swift-tui-org plan 2026-08-25-001 Stage 4): SwiftUIHost is
+# Lane shape (the coordination repo's plan 2026-08-25-001 Stage 4): SwiftUIHost is
 # Apple-only (it imports SwiftUI/AppKit/UIKit), so nothing here can run on
 # Linux, and the plan's first principle is that the per-push hot path runs
 # only what Linux can run. The macOS suite therefore runs:
