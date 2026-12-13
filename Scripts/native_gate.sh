@@ -4,7 +4,7 @@ set -euo pipefail
 # swift-tui-swiftui native gate: build + run the SwiftUIHost test suite with
 # SwiftPM. SwiftUIHost is an Apple-only module (it imports SwiftUI/AppKit/UIKit),
 # so the gate runs on macOS and resolves the `swift-tui` runtime from its public
-# tagged release. Matches the org toolchain convention (swiftly-managed Swift).
+# 1.0.0-dev branch. Matches the org toolchain convention (swiftly-managed Swift).
 
 script_source="${BASH_SOURCE[0]}"
 if command -v realpath >/dev/null 2>&1; then

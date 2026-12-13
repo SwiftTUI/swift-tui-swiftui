@@ -8,7 +8,7 @@ import PackageDescription
 // `SwiftTUIRuntime` app inside a SwiftUI view on macOS and iOS. It is the
 // Apple-platform sibling of `swift-tui-android` (Compose host) and
 // `swift-tui-web` (browser host). The Swift runtime it drives lives in the
-// `swift-tui` package, consumed here through a public, tagged HTTPS dependency.
+// `swift-tui` package, consumed here through its public 1.0.0-dev branch over HTTPS.
 
 let explicitPlatforms = ProcessInfo.processInfo.environment["DISABLE_EXPLICIT_PLATFORMS"] != "1"
 
@@ -47,7 +47,7 @@ let package = Package(
   dependencies: [
     .package(
       url: "https://github.com/SwiftTUI/swift-tui.git",
-      .upToNextMajor(from: "0.21.0")
+      branch: "1.0.0-dev"
     )
   ],
   targets: [

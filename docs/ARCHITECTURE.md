@@ -62,7 +62,7 @@ are isolated in the test adapter and use the supported Testing SPI.
 
 The framework's public `Contracts/1` kit records supported signatures, actor
 requirements, conformances and default witnesses. The native manifest selects
-framework `>= 0.21.0` and `< 1.0.0`. Both packages version independently and build
+the public `1.0.0-dev` branch of `swift-tui` over HTTPS. Both packages build
 with native tools. Outgoing `@_spi(Raster)` capture/diagnostic tooling remains
 experimental and requires an exact tested package selection; it is not needed
 for ordinary application embedding.

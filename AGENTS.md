@@ -24,8 +24,8 @@ Do not run builds or tests with bare `swift` or `xcrun swift` — use
 
 ## Rules
 
-- This package consumes `swift-tui`'s `SwiftTUIRuntime` product through a
-  public, tagged HTTPS dependency bounded to its supported major line — see
+- This package consumes `swift-tui`'s `SwiftTUIRuntime` product from its
+  public `1.0.0-dev` branch over HTTPS. See
   [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for supported Host/Testing SPI
   and experimental Raster tooling. Never introduce a path dependency; pre-tag integration happens in
   the SwiftTUI org coordination root.

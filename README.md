@@ -84,6 +84,9 @@ drawing APIs. See [architecture](docs/ARCHITECTURE.md) for cache and damage rule
 
 ## Installation
 
+For development on `1.0.0-dev`, use `branch: "1.0.0-dev"` for both packages.
+The version ranges below install the released packages.
+
 Add both `swift-tui` (the framework and your views) and `swift-tui-swiftui` (the
 host). Each package has its own version. Use the supported major-line ranges
 below; the host consumes the framework's public hosting API and ratified Host SPI.
@@ -148,7 +151,7 @@ This package is the Apple-platform sibling of
 Compose host) and [`swift-tui-web`](https://github.com/SwiftTUI/swift-tui-web)
 (browser host). The host uses the runtime in
 [`swift-tui`](https://github.com/SwiftTUI/swift-tui). This package consumes the
-`SwiftTUIRuntime` product through a public, tagged HTTPS dependency.
+`SwiftTUIRuntime` product from the public `1.0.0-dev` branch over HTTPS.
 
 ## Building locally
 
