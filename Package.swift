@@ -5,10 +5,8 @@ import Foundation
 import PackageDescription
 
 // `swift-tui-swiftui` is the native SwiftUI host for SwiftTUI: it embeds a
-// `SwiftTUIRuntime` app inside a SwiftUI view on macOS and iOS. It is the
-// Apple-platform sibling of `swift-tui-android` (Compose host) and
-// `swift-tui-web` (browser host). The Swift runtime it drives lives in the
-// `swift-tui` package, consumed here through its public 1.0.0-dev branch over HTTPS.
+// `SwiftTUIRuntime` app inside a SwiftUI view on macOS and iOS. The runtime
+// comes from the public 1.0.0-dev branch of `swift-tui` over HTTPS.
 
 let explicitPlatforms = ProcessInfo.processInfo.environment["DISABLE_EXPLICIT_PLATFORMS"] != "1"
 

@@ -22,7 +22,7 @@ struct NativeScrollWheelAccumulator {
   }
 
   /// The most cells one scroll record carries on each axis, the same bound
-  /// the browser and Android hosts apply.
+  /// the browser host applies.
   static let maximumCellDelta = 16
 
   /// Sub-cell travel carried on one axis: an amount in the unit of the event

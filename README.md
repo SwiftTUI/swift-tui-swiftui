@@ -53,13 +53,11 @@ model and actions. See
 
 ## Why use it
 
-- **One app, five hosts.** Code authored against SwiftTUI runs unchanged as a
-  terminal executable, a static WASI bundle, a localhost WebHost, a native
-  Android surface, and, through this package, a native SwiftUI surface on macOS
-  or iOS. You write the interface once and choose where it ships. The
+- **One app, four hosts.** Code authored against SwiftTUI runs unchanged as a
+  terminal executable, a static WASI bundle, a localhost WebHost, or a native
+  SwiftUI surface on macOS or iOS through this package. The
   [`swift-tui-counter-demo`](https://github.com/SwiftTUI/swift-tui-counter-demo)
-  repo renders one source in a terminal, a SwiftUI window, the browser, and an
-  Android app.
+  repo renders the same view in a terminal, a SwiftUI window, and the browser.
 - **Drop-in SwiftUI.** `SwiftUIHostAppView` goes straight into a `WindowGroup`, a
   split view, or a sheet. There is no representable bridge to write and nothing
   to wire before your view appears.
@@ -146,12 +144,9 @@ clone it and open its SwiftUI window without Xcode via
 | Swift toolchain | Swift 6.4 (`swift-tools-version: 6.4`) |
 | Platforms | macOS 15+, iOS 18+. The package imports SwiftUI/AppKit/UIKit, so the package graph excludes it from Linux. |
 
-This package is the Apple-platform sibling of
-[`swift-tui-android`](https://github.com/SwiftTUI/swift-tui-android) (Jetpack
-Compose host) and [`swift-tui-web`](https://github.com/SwiftTUI/swift-tui-web)
-(browser host). The host uses the runtime in
-[`swift-tui`](https://github.com/SwiftTUI/swift-tui). This package consumes the
-`SwiftTUIRuntime` product from the public `1.0.0-dev` branch over HTTPS.
+This package consumes the `SwiftTUIRuntime` product from the public
+`1.0.0-dev` branch of [`swift-tui`](https://github.com/SwiftTUI/swift-tui)
+over HTTPS.
 
 ## Building locally
 
@@ -172,9 +167,7 @@ Use the pinned toolchain through `swiftly`, not bare `swift`. See
   (built from this package's DocC catalog).
 - **The framework:** [`SwiftTUI/swift-tui`](https://github.com/SwiftTUI/swift-tui),
   the authoring API, products, and platform matrix.
-- **Other hosts:** [`swift-tui-web`](https://github.com/SwiftTUI/swift-tui-web)
-  (browser) and [`swift-tui-android`](https://github.com/SwiftTUI/swift-tui-android)
-  (Jetpack Compose).
+- **Browser hosts** are in [`swift-tui-web`](https://github.com/SwiftTUI/swift-tui-web).
 - **Questions & issues:** <https://github.com/SwiftTUI/swift-tui-swiftui/issues>
 
 ## License
